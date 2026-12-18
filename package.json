@@ -1,0 +1,31 @@
+{
+  "name": "banhang",
+  "version": "0.1.0",
+  "private": true,
+  "license": "UNLICENSED",
+  "type": "module",
+  "engines": {
+    "node": ">=22.13"
+  },
+  "scripts": {
+    "build": "vite build web",
+    "package": "npm run build && tar -czf shop-deploy.tar.gz package.json package-lock.json .env.example README.md server web/dist",
+    "start": "node --env-file-if-exists=.env server/index.js",
+    "dev:server": "node --watch --env-file-if-exists=.env server/index.js",
+    "dev:web": "vite web",
+    "seed": "node --env-file-if-exists=.env server/seed.js",
+    "restore": "node --env-file-if-exists=.env server/restore.js",
+    "keygen": "node server/keygen.js",
+    "test": "node --test \"test/*.test.js\""
+  },
+  "dependencies": {
+    "express": "^5.3.0",
+    "qrcode": "^1.5.4",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "^6.3.1",
+    "vite": "^8.4.4"
+  }
+}

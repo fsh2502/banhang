@@ -1,0 +1,19 @@
+node_modules/
+web/dist/
+xem/
+
+# Cấu hình và khóa: tuyệt đối không đưa lên git
+.env
+*.env
+!.env.example
+
+# Dữ liệu, sao lưu, gói triển khai
+data/
+*.db
+*.db-shm
+*.db-wal
+*.db.enc
+*.tar.gz
+
+# Dữ liệu thử trên máy
+tai-khoan-test.txt
